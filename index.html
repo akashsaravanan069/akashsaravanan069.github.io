@@ -6,98 +6,163 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Akash Pandi S — Java Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-:root{--bg:#05070f;--panel:#0b1020;--ink:#f2f5ff;--mut:#9aa7c7;--cyan:#22d3ee;--red:#ff3b5c;--amber:#fbbf24;--line:rgba(148,180,255,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+:root{--bg:#05070f;--panel:#0b1020;--ink:#f2f5ff;--mut:#9aa7c7;--cyan:#22d3ee;--red:#ff3b5c;--amber:#fbbf24;--green:#34d399;--purple:#a78bfa;--line:rgba(148,180,255,.22)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:inherit}button{font:inherit;cursor:pointer;min-height:44px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-/* HERO */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:22px clamp(18px,5vw,64px) 34px;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.25),transparent 35%,rgba(5,7,15,.88) 88%);pointer-events:none}
+::selection{background:var(--red);color:#fff}
+#floaters{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#floaters svg{position:absolute;opacity:.5;will-change:transform}
+main,header.hero,footer{position:relative;z-index:1}
+#confetti{position:fixed;inset:0;z-index:60;pointer-events:none}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:22px clamp(18px,5vw,64px) 40px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.2),transparent 35%,rgba(5,7,15,.88) 90%);pointer-events:none}
 .topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,64px)}
-.logo{font-weight:900;letter-spacing:.04em;font-size:20px}.logo b{color:var(--red)}
+.logo{font-family:"Fredoka",sans-serif;font-weight:700;letter-spacing:.03em;font-size:22px;animation:wiggle 3.2s ease-in-out infinite;transform-origin:bottom left}
+.logo b{color:var(--red)}
+@keyframes wiggle{0%,100%{transform:rotate(0)}8%{transform:rotate(-3deg)}16%{transform:rotate(2.5deg)}24%{transform:rotate(0)}}
 .nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.nav a{text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(5,7,15,.55);backdrop-filter:blur(8px)}
-.hero-in{position:relative;z-index:2;max-width:1100px}
-.badge{display:inline-flex;gap:8px;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bff3ff;border:1px solid rgba(34,211,238,.45);padding:9px 14px;border-radius:999px;background:rgba(8,20,35,.65)}
-.dot{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 14px #34d399;animation:pulse 1.8s infinite}
+.nav a{text-decoration:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding:10px 13px;border:2px solid var(--line);border-radius:999px;background:rgba(5,7,15,.6);backdrop-filter:blur(8px);transition:.18s}
+.nav a:hover{transform:translateY(-2px) rotate(-2deg);border-color:var(--cyan);color:var(--cyan)}
+.hero-in{position:relative;z-index:2;max-width:1100px;pointer-events:none}
+.hero-in a,.hero-in button{pointer-events:auto}
+.badge{display:inline-flex;gap:8px;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#bff3ff;border:2px solid rgba(34,211,238,.55);padding:9px 15px;border-radius:999px;background:rgba(8,20,35,.7);box-shadow:4px 4px 0 rgba(34,211,238,.35);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.35}}
-h1{margin:18px 0 6px;font-size:clamp(52px,11.5vw,138px);line-height:.88;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
-h1 .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+h1{margin:20px 0 6px;font-family:"Fredoka",sans-serif;font-size:clamp(54px,11.5vw,140px);line-height:.9;font-weight:700;text-transform:uppercase}
+h1 .ch{display:inline-block;animation:letterIn .7s cubic-bezier(.34,1.8,.4,1) both;transition:transform .18s}
+h1 .ch:hover{transform:translateY(-12px) rotate(-6deg) scale(1.12);color:var(--amber)}
+@keyframes letterIn{from{opacity:0;transform:translateY(70px) rotate(10deg) scale(.6)}to{opacity:1;transform:none}}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+h1 .outline .ch:hover{color:transparent;-webkit-text-stroke-color:var(--cyan)}
 h1 .red{color:var(--red)}
-.role{font-size:clamp(20px,3.6vw,38px);font-weight:800;margin:10px 0}
+.role{font-family:"Fredoka",sans-serif;font-size:clamp(21px,3.6vw,38px);font-weight:600;margin:12px 0}
 .role span{color:var(--cyan)}
 .sub{color:var(--mut);font-size:clamp(15px,2vw,19px);line-height:1.6;max-width:680px;margin:0}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:14px;border:1px solid var(--line);background:rgba(11,16,32,.8);min-height:48px}
-.btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 12px 34px rgba(255,59,92,.35)}
-.btn:hover{transform:translateY(-2px)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;padding:14px 24px;border-radius:16px;border:2px solid var(--line);background:rgba(11,16,32,.85);min-height:52px;box-shadow:5px 5px 0 rgba(148,180,255,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-3px) rotate(-1deg);box-shadow:8px 9px 0 rgba(148,180,255,.3)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 rgba(148,180,255,.3)}
+.btn.primary{background:var(--red);border-color:#ff8296;color:#fff;box-shadow:5px 5px 0 #8f1230}
+.btn.primary:hover{box-shadow:8px 9px 0 #8f1230}
+.btn.primary:active{box-shadow:1px 1px 0 #8f1230}
 .modes{position:absolute;z-index:3;right:clamp(18px,5vw,64px);top:96px;display:flex;flex-direction:column;gap:8px}
-.modes p{margin:0 0 2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;text-align:right}
-.mode{border:1px solid var(--line);background:rgba(5,7,15,.65);color:var(--ink);border-radius:999px;padding:9px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;backdrop-filter:blur(8px)}
-.mode.on{border-color:var(--cyan);color:var(--cyan)}
-.scrollhint{position:absolute;z-index:2;bottom:34px;right:clamp(18px,5vw,64px);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--mut);writing-mode:vertical-rl;letter-spacing:.2em}
-/* SECTIONS */
-section{padding:clamp(56px,9vw,110px) clamp(18px,5vw,64px);max-width:1240px;margin:0 auto}
-.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-h2{font-size:clamp(34px,6vw,64px);line-height:1;margin:12px 0 18px;font-weight:900;letter-spacing:-.02em}
+.modes p{margin:0 0 2px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;text-align:right}
+.mode{border:2px solid var(--line);background:rgba(5,7,15,.7);color:var(--ink);border-radius:999px;padding:9px 16px;font-family:ui-monospace,Menlo,monospace;font-size:12px;backdrop-filter:blur(8px);transition:.15s}
+.mode:hover{transform:scale(1.08) rotate(-2deg)}
+.mode.on{border-color:var(--cyan);color:var(--cyan);box-shadow:3px 3px 0 rgba(34,211,238,.4)}
+.bubble{position:absolute;z-index:2;right:clamp(24px,9vw,150px);bottom:clamp(150px,30vh,270px);background:#fff;color:#10142a;font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;padding:13px 18px;border-radius:20px;border:3px solid #10142a;box-shadow:5px 5px 0 rgba(0,0,0,.45);transform:rotate(3deg);animation:bob 3s ease-in-out infinite;pointer-events:none;max-width:240px}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-14px;width:20px;height:20px;background:#fff;border-right:3px solid #10142a;border-bottom:3px solid #10142a;transform:rotate(48deg) skew(12deg,12deg)}
+.bubble small{display:block;font-family:ui-monospace,Menlo,monospace;font-weight:400;font-size:11px;color:#4a5170;margin-top:2px}
+.scrollhint{position:absolute;z-index:2;bottom:40px;right:clamp(18px,5vw,64px);font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--mut);writing-mode:vertical-rl;letter-spacing:.2em;animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(10px)}}
+.marquee-wrap{position:relative;z-index:1;overflow:hidden;padding:16px 0;margin:-22px 0 -10px}
+.marquee{position:relative;overflow:hidden;width:104%;margin-left:-2%;background:var(--red);border-top:3px solid #10142a;border-bottom:3px solid #10142a;transform:rotate(-1.2deg);padding:12px 0}
+.marquee .track{display:flex;width:max-content;animation:scroll 22s linear infinite;font-family:"Fredoka",sans-serif;font-weight:700;font-size:22px;letter-spacing:.06em;color:#fff;white-space:nowrap}
+.marquee span{padding:0 18px}
+.marquee i{font-style:normal;color:var(--amber)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:clamp(56px,9vw,110px) clamp(18px,5vw,64px);max-width:1240px;margin:0 auto;position:relative}
+.kicker{font-family:ui-monospace,Menlo,monospace;color:var(--cyan);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h2{font-family:"Fredoka",sans-serif;font-size:clamp(36px,6vw,66px);line-height:1.02;margin:12px 0 18px;font-weight:700}
 .lead{color:var(--mut);font-size:18px;line-height:1.7;max-width:760px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
-.stat{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(160deg,#0d1428,#070b18)}
-.stat b{font-size:clamp(32px,5vw,52px);display:block;line-height:1}
+.reveal{opacity:0;transform:translateY(56px) scale(.96) rotate(1deg);transition:opacity .6s ease,transform .75s cubic-bezier(.34,1.6,.4,1)}
+.reveal.in{opacity:1;transform:none}
+.burst-sticker{position:absolute;z-index:2;width:118px;height:118px;pointer-events:none;animation:spinSlow 14s linear infinite;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.4))}
+.burst-sticker text{font-family:"Fredoka",sans-serif;font-weight:700;fill:#10142a}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
+.stat{border:2px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(160deg,#0d1428,#070b18);box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.stat b{font-family:"Fredoka",sans-serif;font-size:clamp(34px,5vw,54px);display:block;line-height:1}
 .stat b i{color:var(--red);font-style:normal}
-.stat span{color:var(--mut);font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}
-/* SKILLS */
-.skillgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:34px}
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.skill{text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:20px;transition:.2s}
-.skill:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.6)}
-.skill.on{border-color:var(--red);background:linear-gradient(150deg,#1a0f22,#0b1020)}
-.skill b{font-size:22px;display:block}.skill small{color:var(--mut);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.bar{height:6px;border-radius:99px;background:#1b2440;margin-top:14px;overflow:hidden}
-.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--red))}
-.detail{border:1px solid rgba(255,59,92,.4);border-radius:22px;padding:28px;background:radial-gradient(500px 260px at 80% 0,rgba(255,59,92,.18),transparent),var(--panel);position:sticky;top:20px}
-.detail h3{font-size:34px;margin:8px 0}.detail p{color:var(--mut);line-height:1.7}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:999px;color:#cfe6ff}
-/* PROJECT */
-.project{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--panel);transform-style:preserve-3d;will-change:transform}
-.proj-head{padding:clamp(26px,5vw,52px);background:radial-gradient(700px 340px at 15% 0,rgba(34,211,238,.22),transparent),radial-gradient(600px 300px at 95% 10%,rgba(255,59,92,.22),transparent)}
-.proj-head h3{font-size:clamp(40px,7vw,78px);margin:10px 0;line-height:.95;font-weight:900}
+.stat span{color:var(--mut);font-size:13px;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em}
+.skillgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:36px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.skill{text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;padding:20px;box-shadow:5px 5px 0 rgba(0,0,0,.35);transition:border-color .2s}
+.skill:hover{border-color:rgba(34,211,238,.7)}
+.skill.on{border-color:var(--red);background:linear-gradient(150deg,#1d0f24,#0b1020)}
+.skill b{font-family:"Fredoka",sans-serif;font-size:24px;display:block}
+.skill small{color:var(--mut);font-family:ui-monospace,Menlo,monospace}
+.bar{height:9px;border-radius:99px;background:#1b2440;margin-top:15px;overflow:hidden;border:1px solid rgba(148,180,255,.25)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,var(--cyan) 0 10px,#0ea5c6 10px 20px,var(--red) 20px 30px,#d92648 30px 40px);background-size:56px 100%;transition:width 1.1s cubic-bezier(.34,1.4,.4,1);animation:candy 1.2s linear infinite}
+@keyframes candy{to{background-position:56px 0}}
+.detail{border:2px solid rgba(255,59,92,.55);border-radius:24px;padding:30px;background:radial-gradient(500px 260px at 80% 0,rgba(255,59,92,.2),transparent),var(--panel);position:sticky;top:20px;box-shadow:7px 7px 0 rgba(0,0,0,.35)}
+.detail.pop{animation:pop .45s cubic-bezier(.34,1.9,.4,1)}
+@keyframes pop{0%{transform:scale(.94) rotate(-1deg)}55%{transform:scale(1.035) rotate(1deg)}100%{transform:scale(1)}}
+.detail h3{font-family:"Fredoka",sans-serif;font-size:38px;margin:8px 0}
+.detail p{color:var(--mut);line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.tag{font-family:ui-monospace,Menlo,monospace;font-size:12px;border:2px solid var(--line);padding:7px 12px;border-radius:999px;color:#cfe6ff;background:rgba(11,16,32,.7);transition:.15s}
+.tag:nth-child(odd){transform:rotate(-2deg)}.tag:nth-child(even){transform:rotate(2deg)}
+.tag:hover{transform:scale(1.12) rotate(0);border-color:var(--amber);color:var(--amber)}
+.project{border:2px solid var(--line);border-radius:30px;overflow:hidden;background:var(--panel);transform-style:preserve-3d;will-change:transform;box-shadow:10px 12px 0 rgba(0,0,0,.4)}
+.proj-head{padding:clamp(26px,5vw,52px);background:radial-gradient(700px 340px at 15% 0,rgba(34,211,238,.24),transparent),radial-gradient(600px 300px at 95% 10%,rgba(255,59,92,.24),transparent)}
+.proj-head h3{font-family:"Fredoka",sans-serif;font-size:clamp(42px,7vw,82px);margin:12px 0;line-height:.95;font-weight:700}
 .proj-head p{color:var(--mut);font-size:18px;line-height:1.7;max-width:720px}
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
-.feat{background:#080d1c;padding:24px}.feat b{display:block;margin-bottom:8px;font-size:17px}.feat p{color:var(--mut);line-height:1.6;margin:0;font-size:15px}
-.feat .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--red);font-size:12px}
-/* TIMELINE */
-.tl{margin-top:36px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:34px}
+.feat{background:#080d1c;padding:26px;transition:background .2s}
+.feat:hover{background:#0d1530}
+.feat b{font-family:"Fredoka",sans-serif;display:block;margin:8px 0;font-size:19px}
+.feat p{color:var(--mut);line-height:1.6;margin:0;font-size:15px}
+.feat .n{font-family:ui-monospace,Menlo,monospace;color:var(--red);font-size:13px}
+.tl{margin-top:40px;border-left:3px dashed rgba(34,211,238,.4);padding-left:30px;display:grid;gap:38px}
 .tl article{position:relative}
-.tl article::before{content:"";position:absolute;left:-37px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
-.tl time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--amber);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.tl h3{margin:6px 0;font-size:24px}.tl p{color:var(--mut);line-height:1.65;margin:0;max-width:720px}
-/* CREATOR + CONTACT */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
-.card{border:1px solid var(--line);border-radius:24px;padding:30px;background:linear-gradient(160deg,#0d1428,#070b18)}
-.card h3{font-size:28px;margin:8px 0}.card p{color:var(--mut);line-height:1.65}
-.handle{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cyan);font-size:15px}
-.contact{text-align:center;padding-bottom:120px}
-.contact h2{font-size:clamp(44px,9vw,104px);text-transform:uppercase;line-height:.92}
-.contact h2 span{color:transparent;-webkit-text-stroke:2px var(--cyan)}
-.loc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0}
-footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,64px) 40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
-#err{display:none;position:fixed;inset:auto 14px 14px 14px;z-index:50;background:#3b0a14;border:1px solid var(--red);padding:14px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.tl article::before{content:"★";position:absolute;left:-45px;top:-2px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--amber);color:#10142a;font-size:14px;border:2px solid #10142a;box-shadow:3px 3px 0 rgba(0,0,0,.4);animation:spinSlow 9s linear infinite}
+.tl time{font-family:ui-monospace,Menlo,monospace;color:var(--amber);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tl h3{font-family:"Fredoka",sans-serif;margin:6px 0;font-size:26px}
+.tl p{color:var(--mut);line-height:1.65;margin:0;max-width:720px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.card{border:2px solid var(--line);border-radius:26px;padding:32px;background:linear-gradient(160deg,#0d1428,#070b18);box-shadow:7px 7px 0 rgba(0,0,0,.35)}
+.card h3{font-family:"Fredoka",sans-serif;font-size:30px;margin:8px 0}
+.card p{color:var(--mut);line-height:1.65}
+.handle{font-family:ui-monospace,Menlo,monospace;color:var(--cyan);font-size:15px}
+.contact{text-align:center;padding-bottom:150px}
+.contact h2{font-size:clamp(46px,9vw,108px);text-transform:uppercase;line-height:.95}
+.contact h2 span{color:transparent;-webkit-text-stroke:2.5px var(--cyan)}
+.loc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0}
+footer{border-top:2px solid var(--line);padding:26px clamp(18px,5vw,64px) 46px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-family:ui-monospace,Menlo,monospace;font-size:12px;background:rgba(5,7,15,.6)}
+#mascot{position:fixed;z-index:55;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:104px;background:none;border:none;padding:0;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.4))}
+#mascot svg{width:100%;height:auto;display:block;overflow:visible}
+#mascot .bodyG{animation:mascotBounce 1.6s ease-in-out infinite;transform-origin:50px 92px}
+@keyframes mascotBounce{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-9px) scale(.97,1.04)}55%{transform:translateY(0) scale(1.05,.93)}75%{transform:translateY(-4px) scale(1,1)}}
+#mascot .armR{transform-origin:78px 58px;animation:wave 1.1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-38deg)}}
+#mascot .armL{transform-origin:22px 58px;animation:swing 1.6s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-14deg)}}
+#mascot.spin svg{animation:mascotSpin .8s cubic-bezier(.34,1.6,.4,1)}
+@keyframes mascotSpin{to{transform:rotate(360deg) scale(1.15)}}
+#mascotBubble{position:fixed;z-index:55;right:118px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;color:#10142a;font-family:"Fredoka",sans-serif;font-weight:600;font-size:15px;padding:10px 15px;border-radius:16px;border:3px solid #10142a;box-shadow:4px 4px 0 rgba(0,0,0,.45);transform:rotate(-3deg);max-width:244px;pointer-events:none;transition:opacity .25s,transform .25s}
+#mascotBubble::after{content:"";position:absolute;right:-13px;bottom:14px;width:16px;height:16px;background:#fff;border-top:3px solid #10142a;border-right:3px solid #10142a;transform:rotate(42deg) skew(10deg,10deg)}
+#err{display:none;position:fixed;inset:auto 14px 14px 14px;z-index:70;background:#3b0a14;border:2px solid var(--red);padding:14px;border-radius:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
 @media(max-width:820px){
  .stats{grid-template-columns:repeat(2,1fr)} .skillgrid,.duo{grid-template-columns:1fr} .feats{grid-template-columns:1fr}
- .detail{position:static} .modes{top:118px;bottom:auto;right:14px;flex-direction:row} .modes p{display:none} .mode{padding:8px 11px;font-size:11px} .scrollhint{display:none}
- .nav a:nth-child(2){display:none} h1{font-size:17vw}
+ .detail{position:static} .modes{top:112px;right:10px;flex-direction:row;flex-wrap:nowrap;justify-content:flex-end;gap:5px} .modes p{display:none} .mode{padding:7px 9px;font-size:10.5px;white-space:nowrap}
+ .scrollhint{display:none} .nav a:nth-child(2){display:none} h1{font-size:17.5vw}
+ .bubble{right:16px;bottom:auto;top:166px;font-size:15px;padding:10px 14px;max-width:200px}
+ .burst-sticker{width:84px;height:84px}
+ #mascot{width:78px} #mascotBubble{right:92px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;max-width:178px}
+ .marquee .track{font-size:18px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<div id="floaters" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <header class="hero">
-  <canvas id="gl" aria-label="Interactive 3D core — move your finger or mouse to tilt it"></canvas>
+  <canvas id="gl" aria-label="Interactive 3D scene with a cartoon robot buddy — drag to spin the core, tap the scene to make the robot jump"></canvas>
   <div class="topbar">
     <div class="logo">AKASH<b>.</b>PANDI</div>
     <nav class="nav">
@@ -109,10 +174,12 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,64px) 40px;d
     <button class="mode on" data-mode="nebula">◉ Nebula</button>
     <button class="mode" data-mode="ember">◉ Ember</button>
     <button class="mode" data-mode="matrix">◉ Matrix</button>
+    <button class="mode" data-mode="candy">◉ Candy</button>
   </div>
+  <div class="bubble" id="heroBubble"><span id="bubbleText">Vanakkam! Naan dhaan Akash</span><small>drag the core · tap the scene ↓</small></div>
   <div class="hero-in">
     <span class="badge"><span class="dot"></span> Open to Java · Backend · Full-Stack roles</span>
-    <h1>Akash<br><span class="outline">Pandi</span> <span class="red">S</span></h1>
+    <h1 id="bigName">Akash<br><span class="outline">Pandi</span> <span class="red">S</span></h1>
     <p class="role">Java Backend Developer <span>— building for the web, end to end.</span></p>
     <p class="sub">BE Computer Science, Class of 2027 at SSM Institute of Engineering &amp; Technology, Dindigul. I write Java, wire it to SQL with JDBC, and ship clean frontends with HTML, CSS &amp; JavaScript.</p>
     <div class="cta">
@@ -124,25 +191,29 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,64px) 40px;d
   <div class="scrollhint">SCROLL — DRAG THE CORE</div>
 </header>
 
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee"><div class="track" id="marqueeTrack"></div></div></div>
+
+<main>
 <section id="about">
-  <p class="kicker">01 · About</p>
-  <h2>From Dindigul.<br>Built for backend.</h2>
-  <p class="lead">I'm a 2027-batch CSE engineer who chose the server side on purpose: Java for logic, SQL for data, JDBC to connect them — and enough frontend craft to make the whole thing feel alive. Certified in Core Java and Frontend Development, interned at NGS Tech, and currently grinding DSA in Java every single day.</p>
+  <svg class="burst-sticker" style="top:26px;right:clamp(8px,4vw,50px)" viewBox="0 0 120 120" aria-hidden="true"><polygon fill="#fbbf24" stroke="#10142a" stroke-width="3" points="60,4 70,26 92,14 90,38 114,34 102,54 120,64 100,74 110,96 88,92 86,116 68,100 52,116 46,94 24,104 28,80 6,76 20,60 4,46 26,40 22,16 44,26"/><text x="60" y="68" text-anchor="middle" font-size="19">MASS!</text></svg>
+  <p class="kicker reveal">01 · About</p>
+  <h2 class="reveal">From Dindigul.<br>Built for backend.</h2>
+  <p class="lead reveal">I'm a 2027-batch CSE engineer who chose the server side on purpose: Java for logic, SQL for data, JDBC to connect them — and enough frontend craft to make the whole thing feel alive. Certified in Core Java and Frontend Development, interned at NGS Tech, and currently grinding DSA in Java every single day.</p>
   <div class="stats">
-    <div class="stat"><b>7.9</b><span>CGPA · SSMIET</span></div>
-    <div class="stat"><b>2027<i>.</i></b><span>BE CSE Batch</span></div>
-    <div class="stat"><b>2</b><span>Certifications</span></div>
-    <div class="stat"><b>30<i>d</i></b><span>DSA-in-Java streak plan</span></div>
+    <div class="stat reveal"><b data-count="7.9" data-dec="1">7.9</b><span>CGPA · SSMIET</span></div>
+    <div class="stat reveal"><b data-count="2027">2027</b><span>BE CSE Batch</span></div>
+    <div class="stat reveal"><b data-count="2">2</b><span>Certifications</span></div>
+    <div class="stat reveal"><b><span data-count="30">30</span><i>d</i></b><span>DSA-in-Java streak plan</span></div>
   </div>
 </section>
 
 <section id="skills">
-  <p class="kicker">02 · Arsenal</p>
-  <h2>Tap a skill.<br>See the detail.</h2>
+  <p class="kicker reveal">02 · Arsenal</p>
+  <h2 class="reveal">Tap a skill.<br>See the detail.</h2>
   <div class="skillgrid">
     <div class="skills" id="skillBtns"></div>
-    <aside class="detail" aria-live="polite">
-      <p class="kicker" id="dKick">Selected</p>
+    <aside class="detail reveal" id="detailCard" aria-live="polite">
+      <p class="kicker">Selected</p>
       <h3 id="dTitle">Java</h3>
       <p id="dBody"></p>
       <div class="tags" id="dTags"></div>
@@ -151,8 +222,9 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,64px) 40px;d
 </section>
 
 <section id="project">
-  <p class="kicker">03 · Flagship Project</p>
-  <h2>One project.<br>Full stack energy.</h2>
+  <svg class="burst-sticker" style="top:20px;right:clamp(8px,4vw,50px)" viewBox="0 0 120 120" aria-hidden="true"><polygon fill="#22d3ee" stroke="#10142a" stroke-width="3" points="60,4 70,26 92,14 90,38 114,34 102,54 120,64 100,74 110,96 88,92 86,116 68,100 52,116 46,94 24,104 28,80 6,76 20,60 4,46 26,40 22,16 44,26"/><text x="60" y="68" text-anchor="middle" font-size="18">WOW!</text></svg>
+  <p class="kicker reveal">03 · Flagship Project</p>
+  <h2 class="reveal">One project.<br>Full stack energy.</h2>
   <div class="project" id="tilt">
     <div class="proj-head">
       <span class="badge">Civic Tech · Web Platform</span>
@@ -171,184 +243,526 @@ footer{border-top:1px solid var(--line);padding:26px clamp(18px,5vw,64px) 40px;d
 </section>
 
 <section id="journey">
-  <p class="kicker">04 · Journey</p>
-  <h2>The road so far.</h2>
+  <p class="kicker reveal">04 · Journey</p>
+  <h2 class="reveal">The road so far.</h2>
   <div class="tl">
-    <article><time>2023 — 2027 · Dindigul</time><h3>BE Computer Science — SSMIET</h3><p>SSM Institute of Engineering &amp; Technology, affiliated to Anna University. CGPA 7.9, graduating 2027, ready to join immediately or within a month.</p></article>
-    <article><time>Internship</time><h3>NGS Tech</h3><p>Hands-on industry internship — where classroom Java met real deadlines and real code reviews.</p></article>
-    <article><time>Certifications</time><h3>Core Java · Frontend Development</h3><p>Certified on both sides of the stack: Java fundamentals deep enough for backend work, frontend craft clean enough to ship.</p></article>
-    <article><time>Right now · Daily</time><h3>DSA in Java, 2 hours a day</h3><p>A 30-day from-scratch plan — arrays, strings, and beyond — because backend interviews are won on problem-solving, not buzzwords.</p></article>
-    <article><time>2027 · EY Techathon 7.0</time><h3>KuralSevai — voice-first civic tech</h3><p>Registered solo with a Tamil voice-first extension of CivicConnect: file a complaint by speaking, check its status the same way.</p></article>
+    <article class="reveal"><time>2023 — 2027 · Dindigul</time><h3>BE Computer Science — SSMIET</h3><p>SSM Institute of Engineering &amp; Technology, affiliated to Anna University. CGPA 7.9, graduating 2027, ready to join immediately or within a month.</p></article>
+    <article class="reveal"><time>Internship</time><h3>NGS Tech</h3><p>Hands-on industry internship — where classroom Java met real deadlines and real code reviews.</p></article>
+    <article class="reveal"><time>Certifications</time><h3>Core Java · Frontend Development</h3><p>Certified on both sides of the stack: Java fundamentals deep enough for backend work, frontend craft clean enough to ship.</p></article>
+    <article class="reveal"><time>Right now · Daily</time><h3>DSA in Java, 2 hours a day</h3><p>A 30-day from-scratch plan — arrays, strings, and beyond — because backend interviews are won on problem-solving, not buzzwords.</p></article>
+    <article class="reveal"><time>2027 · EY Techathon 7.0</time><h3>KuralSevai — voice-first civic tech</h3><p>Registered solo with a Tamil voice-first extension of CivicConnect: file a complaint by speaking, check its status the same way.</p></article>
   </div>
 </section>
 
 <section>
-  <p class="kicker">05 · Creator Side</p>
-  <h2>Code by day.<br>Edits by night.</h2>
+  <svg class="burst-sticker" style="top:16px;right:clamp(8px,4vw,50px)" viewBox="0 0 120 120" aria-hidden="true"><polygon fill="#ff3b5c" stroke="#10142a" stroke-width="3" points="60,4 70,26 92,14 90,38 114,34 102,54 120,64 100,74 110,96 88,92 86,116 68,100 52,116 46,94 24,104 28,80 6,76 20,60 4,46 26,40 22,16 44,26"/><text x="60" y="68" text-anchor="middle" font-size="16" style="fill:#fff">REELS!</text></svg>
+  <p class="kicker reveal">05 · Creator Side</p>
+  <h2 class="reveal">Code by day.<br>Edits by night.</h2>
   <div class="duo">
-    <div class="card"><p class="handle">@pands.fx</p><h3>Reel Editor</h3><p>Cutting and posting short-form edits — timing, beats, and hooks. The same obsession with pacing that makes a good UI feel fast.</p></div>
-    <div class="card"><p class="handle">@officiialspiderman</p><h3>Spider-Man Edits, Daily</h3><p>One fresh Spider-Man edit reel every day, growing toward 10k followers. Consistency is the whole strategy — in content and in code.</p></div>
+    <div class="card reveal"><p class="handle">@pands.fx</p><h3>Reel Editor</h3><p>Cutting and posting short-form edits — timing, beats, and hooks. The same obsession with pacing that makes a good UI feel fast.</p></div>
+    <div class="card reveal"><p class="handle">@officiialspiderman</p><h3>Spider-Man Edits, Daily</h3><p>One fresh Spider-Man edit reel every day, growing toward 10k followers. Consistency is the whole strategy — in content and in code.</p></div>
   </div>
 </section>
 
 <section class="contact" id="contact">
-  <p class="kicker">06 · Contact</p>
-  <h2>Let's build<br><span>something mass.</span></h2>
-  <p class="lead" style="margin:0 auto">Looking for Java, backend, or full-stack internship &amp; entry-level roles. Available to join immediately or within one month.</p>
-  <div class="loc">
+  <p class="kicker reveal">06 · Contact</p>
+  <h2 class="reveal">Let's build<br><span>something mass.</span></h2>
+  <p class="lead reveal" style="margin:0 auto">Looking for Java, backend, or full-stack internship &amp; entry-level roles. Available to join immediately or within one month.</p>
+  <div class="loc reveal">
     <span class="tag">Chennai</span><span class="tag">Bengaluru</span><span class="tag">Madurai</span><span class="tag">Coimbatore</span><span class="tag">Hyderabad</span><span class="tag">Anywhere in Tamil Nadu</span>
   </div>
   <div class="cta" style="justify-content:center">
     <a class="btn primary" href="https://github.com/akashsaravanan069/CivicConnect" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="btn" href="#skills">Back to skills ↑</a>
   </div>
-  <p class="mono" style="color:var(--mut);font-size:13px;margin-top:22px">Instagram — @pands.fx · @officiialspiderman</p>
+  <p class="mono reveal" style="color:var(--mut);font-size:13px;margin-top:24px">Instagram — @pands.fx · @officiialspiderman</p>
 </section>
+</main>
 
 <footer>
   <span>AKASH PANDI S — DINDIGUL, TAMIL NADU</span>
   <span>JAVA · SQL · JDBC · JAVASCRIPT</span>
 </footer>
+
+<div id="mascotBubble">Vanakkam da! Scroll pannu, mass iruku!</div>
+<button id="mascot" aria-label="Cartoon robot buddy — tap for confetti">
+  <svg viewBox="0 0 100 104" aria-hidden="true">
+    <g class="bodyG">
+      <line x1="50" y1="14" x2="50" y2="5" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="50,0 52.6,5.4 58.5,5.8 54,9.6 55.4,15.4 50,12.2 44.6,15.4 46,9.6 41.5,5.8 47.4,5.4" fill="#fbbf24" stroke="#10142a" stroke-width="1.6"/>
+      <g class="armL"><rect x="12" y="56" width="13" height="26" rx="6.5" fill="#22d3ee" stroke="#10142a" stroke-width="2.5"/><circle cx="18" cy="84" r="7" fill="#fff" stroke="#10142a" stroke-width="2.5"/></g>
+      <g class="armR"><rect x="75" y="34" width="13" height="26" rx="6.5" fill="#22d3ee" stroke="#10142a" stroke-width="2.5" transform="rotate(24 81 47)"/><circle cx="90" cy="33" r="7.5" fill="#fff" stroke="#10142a" stroke-width="2.5"/></g>
+      <rect x="24" y="50" width="52" height="42" rx="16" fill="#ff3b5c" stroke="#10142a" stroke-width="3"/>
+      <ellipse cx="50" cy="72" rx="15" ry="12" fill="#fff" stroke="#10142a" stroke-width="2.5"/>
+      <text x="50" y="78" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="15" fill="#ff3b5c">A</text>
+      <rect x="20" y="14" width="60" height="44" rx="18" fill="#fff" stroke="#10142a" stroke-width="3"/>
+      <rect x="13" y="30" width="8" height="14" rx="4" fill="#fbbf24" stroke="#10142a" stroke-width="2.5"/>
+      <rect x="79" y="30" width="8" height="14" rx="4" fill="#fbbf24" stroke="#10142a" stroke-width="2.5"/>
+      <circle cx="39" cy="34" r="5.5" fill="#10142a"/><circle cx="61" cy="34" r="5.5" fill="#10142a"/>
+      <circle cx="41" cy="32" r="1.8" fill="#fff"/><circle cx="63" cy="32" r="1.8" fill="#fff"/>
+      <path d="M41 45 Q50 52 59 45" fill="none" stroke="#10142a" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="30" cy="44" rx="5" ry="3.4" fill="#ffb3c1"/><ellipse cx="70" cy="44" rx="5" ry="3.4" fill="#ffb3c1"/>
+      <ellipse cx="38" cy="97" rx="10" ry="5.5" fill="#22d3ee" stroke="#10142a" stroke-width="2.5"/>
+      <ellipse cx="62" cy="97" rx="10" ry="5.5" fill="#22d3ee" stroke="#10142a" stroke-width="2.5"/>
+    </g>
+  </svg>
+</button>
 <div id="err"></div>
 
 <script>
 window.addEventListener('error',function(e){var d=document.getElementById('err');d.style.display='block';d.textContent='⚠ '+e.message;});
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- SKILLS ---------- */
+/* hero name: bouncing letters */
+(function(){
+  var h=document.getElementById('bigName'),delay=0;
+  function split(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split('').forEach(function(c){
+          if(c===' '){frag.appendChild(document.createTextNode(' '));return;}
+          var s=document.createElement('span');s.className='ch';s.textContent=c;
+          s.style.animationDelay=(delay+=0.055)+'s';frag.appendChild(s);
+        });
+        node.replaceChild(frag,n);
+      }else if(n.nodeType===1&&n.tagName!=='BR'){split(n);}
+    });
+  }
+  split(h);
+})();
+
+/* marquee */
+(function(){
+  var items=['JAVA','SQL','JDBC','JAVASCRIPT','HTML & CSS','DSA DAILY','CIVICCONNECT','DINDIGUL → THE WORLD'];
+  var half=items.map(function(t){return '<span>'+t+'</span><i>★</i>';}).join('');
+  document.getElementById('marqueeTrack').innerHTML=half+half;
+})();
+
+/* floating cartoon stickers + parallax */
+var floaters=[];
+(function(){
+  var wrapEl=document.getElementById('floaters');
+  var shapes=[
+    '<svg viewBox="0 0 40 40"><polygon points="20,2 24,14 37,14 27,22 31,35 20,27 9,35 13,22 3,14 16,14" fill="#fbbf24"/></svg>',
+    '<svg viewBox="0 0 40 40"><path d="M20 34 C6 24 4 12 12 7 C17 4 20 8 20 11 C20 8 23 4 28 7 C36 12 34 24 20 34Z" fill="#ff3b5c"/></svg>',
+    '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="#22d3ee" stroke-width="6"/></svg>',
+    '<svg viewBox="0 0 60 20"><path d="M2 12 Q10 2 18 12 T34 12 T50 12" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 40 40"><polygon points="20,3 37,34 3,34" fill="#34d399"/></svg>',
+    '<svg viewBox="0 0 40 40"><path d="M22 2 L8 23 L18 23 L15 38 L32 15 L21 15Z" fill="#fbbf24"/></svg>'
+  ];
+  for(var i=0;i<16;i++){
+    var d=document.createElement('div');
+    d.innerHTML=shapes[i%shapes.length];
+    var s=d.firstChild,size=22+Math.random()*38;
+    s.style.width=size+'px';s.style.height='auto';
+    s.style.left=(Math.random()*84)+'vw';s.style.top=(Math.random()*96)+'vh';
+    s.style.opacity=0.22+Math.random()*0.38;
+    wrapEl.appendChild(s);
+    floaters.push({el:s,depth:0.3+Math.random()*1.1,phase:Math.random()*6.28,spin:(Math.random()-0.5)*40});
+  }
+})();
+
+/* confetti */
+var confettiBurst=(function(){
+  var cv=document.getElementById('confetti'),ctx=cv.getContext('2d'),parts=[],running=false;
+  var COLORS=['#ff3b5c','#22d3ee','#fbbf24','#34d399','#a78bfa','#ffffff'];
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}
+  size();addEventListener('resize',size);
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.life>0;});
+    parts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.22;p.vx*=0.985;p.rot+=p.vr;p.life--;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;
+      if(p.shape===0)ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62);
+      else{ctx.beginPath();ctx.arc(0,0,p.s/2,0,6.29);ctx.fill();}
+      ctx.restore();
+    });
+    if(parts.length)requestAnimationFrame(loop);
+    else{running=false;ctx.clearRect(0,0,cv.width,cv.height);}
+  }
+  return function(x,y,n){
+    if(reduced)return;
+    for(var i=0;i<(n||70);i++){
+      var a=Math.random()*6.29,v=3+Math.random()*8;
+      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,rot:Math.random()*6.29,vr:(Math.random()-0.5)*0.35,s:6+Math.random()*8,c:COLORS[i%COLORS.length],shape:i%3===0?1:0,life:70+Math.random()*40});
+    }
+    if(!running){running=true;requestAnimationFrame(loop);}
+  };
+})();
+
+/* scroll reveal + counters + skill bars */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(!en.isIntersecting)return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(function(el){
+      if(el.dataset.done)return;el.dataset.done=1;
+      var target=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||'0',10),t0=performance.now();
+      (function tick(now){
+        var p=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-p,3);
+        el.textContent=(target*e).toFixed(dec);
+        if(p<1)requestAnimationFrame(tick);
+      })(t0);
+    });
+    en.target.querySelectorAll('.bar i').forEach(function(bar){bar.style.width=bar.dataset.lvl+'%';});
+    io.unobserve(en.target);
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*0.07+'s';io.observe(el);});
+
+/* SKILLS */
 var SKILLS=[
  {n:'Java',s:'Core · Certified',lvl:88,c:0xff3b5c,b:'My home ground. Core Java certified — OOP, collections, exception handling — and the language I solve DSA in every day. Backend logic is where I want to live.',t:['OOP','Collections','DSA daily','Certified']},
  {n:'SQL',s:'Data layer',lvl:80,c:0x22d3ee,b:'Schemas, joins, and queries that actually answer the question. Every backend I build starts with how the data is shaped.',t:['Queries','Joins','Schema design']},
  {n:'JDBC',s:'Java ↔ Database',lvl:76,c:0xfbbf24,b:'The bridge between my Java code and the database — connections, prepared statements, and safe data access without the magic.',t:['PreparedStatement','Connections','CRUD']},
- {n:'JavaScript',s:'Interactivity',lvl:74,c:0xa78bfa,b:'DOM, events, and making pages respond like they are alive — including the 3D core spinning at the top of this page.',t:['DOM','Events','Three.js']},
+ {n:'JavaScript',s:'Interactivity',lvl:74,c:0xa78bfa,b:'DOM, events, and making pages respond like they are alive — including the 3D cartoon scene spinning at the top of this page.',t:['DOM','Events','Three.js']},
  {n:'HTML & CSS',s:'Frontend · Certified',lvl:84,c:0x34d399,b:'Frontend Development certified. Semantic markup, responsive layouts, and interfaces that hold up on a phone first.',t:['Responsive','Flexbox/Grid','Certified']},
  {n:'DSA',s:'2 hrs · every day',lvl:62,c:0xfb923c,b:'Currently in a 30-day from-scratch Java DSA plan — arrays and strings done, the grind continues daily. Honest level, rising fast.',t:['Arrays','Strings','Problem-solving']}
 ];
-var wrap=document.getElementById('skillBtns'),coreMat=null,ringMat=null;
+var skillWrap=document.getElementById('skillBtns'),coreMat=null,ringMat=null,burst=0,robotJump=0;
 SKILLS.forEach(function(sk,i){
   var b=document.createElement('button');b.className='skill'+(i===0?' on':'');
-  b.innerHTML='<b>'+sk.n+'</b><small>'+sk.s+'</small><div class="bar"><i style="width:'+sk.lvl+'%"></i></div>';
-  b.onclick=function(){
+  b.innerHTML='<b>'+sk.n+'</b><small>'+sk.s+'</small><div class="bar"><i data-lvl="'+sk.lvl+'"></i></div>';
+  b.onclick=function(ev){
     document.querySelectorAll('.skill').forEach(function(x){x.classList.remove('on')});
     b.classList.add('on');
     document.getElementById('dTitle').textContent=sk.n;
     document.getElementById('dBody').textContent=sk.b;
     document.getElementById('dTags').innerHTML=sk.t.map(function(t){return '<span class="tag">'+t+'</span>'}).join('');
+    var card=document.getElementById('detailCard');
+    card.classList.remove('pop');void card.offsetWidth;card.classList.add('pop');
     if(coreMat)coreMat.color.setHex(sk.c);
-    burst=1;
+    burst=1;robotJump=1;
+    confettiBurst(ev.clientX,ev.clientY,36);
   };
-  wrap.appendChild(b);
+  skillWrap.appendChild(b);io.observe(b);
 });
 document.getElementById('dBody').textContent=SKILLS[0].b;
 document.getElementById('dTags').innerHTML=SKILLS[0].t.map(function(t){return '<span class="tag">'+t+'</span>'}).join('');
 
-/* ---------- 3D SCENE (loaded after first paint) ---------- */
-var burst=0;
+/* mascot buddy */
+(function(){
+  var m=document.getElementById('mascot'),bub=document.getElementById('mascotBubble');
+  var lines=['Vanakkam da! Scroll pannu, mass iruku!','Java dhaan en uyir!','CivicConnect paathiya? Super project!','DSA daily 2 hours — no excuse!','Spider-Man edits daily, theriyuma?','Hire panna ready-a? Naan ready!','Enna tap panna confetti varum!'];
+  var idx=0;
+  setInterval(function(){
+    idx=(idx+1)%lines.length;
+    bub.style.opacity=0;bub.style.transform='rotate(-3deg) translateY(8px) scale(.92)';
+    setTimeout(function(){bub.textContent=lines[idx];bub.style.opacity=1;bub.style.transform='rotate(-3deg)';},260);
+  },4200);
+  m.addEventListener('click',function(ev){
+    m.classList.remove('spin');void m.offsetWidth;m.classList.add('spin');
+    robotJump=1;burst=1;
+    confettiBurst(ev.clientX,ev.clientY,90);
+    idx=(idx+1)%lines.length;bub.textContent=lines[idx];bub.style.opacity=1;
+  });
+})();
+
+/* parallax floaters */
+(function(){
+  function update(){
+    var y=scrollY,t=performance.now()/1000;
+    floaters.forEach(function(f){
+      var drift=reduced?0:Math.sin(t*0.9+f.phase)*14;
+      var yy=-((y*f.depth)%(innerHeight+200))+drift;
+      f.el.style.transform='translateY('+yy+'px) rotate('+(f.spin+Math.sin(t*0.6+f.phase)*16)+'deg)';
+    });
+  }
+  addEventListener('scroll',update,{passive:true});
+  if(!reduced)setInterval(update,60);
+  update();
+})();
+
+/* 3D CARTOON SCENE */
 function initGL(){
   var canvas=document.getElementById('gl');
   var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   var scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x05070f,0.028);
-  var camera=new THREE.PerspectiveCamera(52,1,0.1,100);camera.position.set(0,0.4,11);
-
+  scene.fog=new THREE.FogExp2(0x05070f,0.022);
+  var camera=new THREE.PerspectiveCamera(52,1,0.1,100);camera.position.set(0,0.4,11.5);
   var pmrem=new THREE.PMREMGenerator(renderer);
   if(THREE.RoomEnvironment)scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+  scene.add(new THREE.AmbientLight(0xaabbff,0.85));
+  var key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(5,7,7);scene.add(key);
+  var rim=new THREE.PointLight(0xff3b5c,70,44);rim.position.set(-7,-3,3);scene.add(rim);
+  var fill=new THREE.PointLight(0x22d3ee,60,44);fill.position.set(7,3,-2);scene.add(fill);
 
-  scene.add(new THREE.AmbientLight(0x8899ff,0.7));
-  var key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,6,6);scene.add(key);
-  var rim=new THREE.PointLight(0xff3b5c,60,40);rim.position.set(-7,-3,3);scene.add(rim);
-  var fill=new THREE.PointLight(0x22d3ee,50,40);fill.position.set(7,3,-2);scene.add(fill);
+  function mat(color,rough,metal,emissive){
+    return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?0.35:rough,metalness:metal==null?0.15:metal,emissive:emissive||0x000000,emissiveIntensity:emissive?0.45:0});
+  }
+  function ball(r,color,x,y,z,parent,sx,sy,sz){
+    var m=new THREE.Mesh(new THREE.SphereGeometry(r,28,28),mat(color,0.32,0.1));
+    m.position.set(x,y,z);if(sx)m.scale.set(sx,sy,sz);(parent||scene).add(m);return m;
+  }
 
-  var group=new THREE.Group();group.position.x=2.6;scene.add(group);
-
-  coreMat=new THREE.MeshStandardMaterial({color:0xff3b5c,roughness:0.22,metalness:0.85,flatShading:true,emissive:0x330510});
-  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),coreMat);group.add(core);
-
-  var wire=new THREE.Mesh(new THREE.TorusKnotGeometry(2.35,0.055,220,12),
-    new THREE.MeshStandardMaterial({color:0x22d3ee,roughness:0.3,metalness:0.9,emissive:0x06303a}));
+  var group=new THREE.Group();scene.add(group);
+  coreMat=new THREE.MeshStandardMaterial({color:0xff3b5c,roughness:0.22,metalness:0.7,flatShading:true,emissive:0x330510});
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,1),coreMat);group.add(core);
+  var wire=new THREE.Mesh(new THREE.TorusKnotGeometry(2.3,0.06,220,12),mat(0x22d3ee,0.3,0.85,0x06303a));
   group.add(wire);
-
   ringMat=new THREE.MeshBasicMaterial({color:0x8ab6ff,transparent:true,opacity:0.5});
   var rings=[];
-  [3.3,3.9].forEach(function(r,i){
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(r,0.012,8,140),ringMat);
-    ring.rotation.x=Math.PI/2.4+i*0.5;ring.rotation.y=i*0.7;ring.userData.spin=(i? -1:1)*0.25;group.add(ring);rings.push(ring);
+  [3.25,3.85].forEach(function(r,i){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(r,0.014,8,140),ringMat);
+    ring.rotation.x=Math.PI/2.4+i*0.5;ring.rotation.y=i*0.7;ring.userData.spin=(i?-1:1)*0.25;
+    group.add(ring);rings.push(ring);
   });
-
-  // orbiting skill orbs
   var orbs=[];
   SKILLS.forEach(function(sk,i){
-    var m=new THREE.Mesh(new THREE.SphereGeometry(0.17,24,24),
-      new THREE.MeshStandardMaterial({color:sk.c,roughness:0.25,metalness:0.6,emissive:sk.c,emissiveIntensity:0.35}));
-    m.userData={a:i/SKILLS.length*Math.PI*2,r:3.55,s:0.35+ (i%3)*0.08};
+    var m=new THREE.Mesh(new THREE.SphereGeometry(0.19,24,24),
+      new THREE.MeshStandardMaterial({color:sk.c,roughness:0.25,metalness:0.4,emissive:sk.c,emissiveIntensity:0.4}));
+    m.userData={a:i/SKILLS.length*Math.PI*2,r:3.5,s:0.35+(i%3)*0.08};
     group.add(m);orbs.push(m);
+    var halo=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.02,8,32),mat(0xffffff,0.4,0.2));
+    halo.rotation.x=Math.PI/2.3;m.add(halo);
   });
-  // floating shards
-  var shards=[];
-  for(var i=0;i<26;i++){
-    var s=new THREE.Mesh(new THREE.OctahedronGeometry(0.09+Math.random()*0.14),
-      new THREE.MeshStandardMaterial({color:i%3?0x3b5bdb:0xff3b5c,roughness:0.35,metalness:0.8,flatShading:true}));
-    s.position.set((Math.random()-0.5)*17,(Math.random()-0.5)*9,(Math.random()-0.5)*6-1);
-    s.userData={p:Math.random()*6.28,v:0.4+Math.random()*0.7};
-    scene.add(s);shards.push(s);
+
+  /* cartoon robot buddy */
+  var robot=new THREE.Group();scene.add(robot);
+  var rBody=new THREE.Group();robot.add(rBody);
+  var bodyGeo=THREE.CapsuleGeometry?new THREE.CapsuleGeometry(0.62,0.55,8,24):new THREE.SphereGeometry(0.72,28,28);
+  var body=new THREE.Mesh(bodyGeo,mat(0xff3b5c,0.3,0.1));body.position.y=0.15;rBody.add(body);
+  ball(0.42,0xffffff,0,0.05,0.42,rBody,1,1.15,0.55);
+  var chest=ball(0.16,0xfbbf24,0,0.28,0.72,rBody);
+  chest.material.emissive=new THREE.Color(0xfbbf24);chest.material.emissiveIntensity=0.6;
+  var head=new THREE.Group();head.position.y=1.28;rBody.add(head);
+  var skull=new THREE.Mesh(new THREE.SphereGeometry(0.72,32,32),mat(0xffffff,0.25,0.05));
+  skull.scale.set(1.08,0.92,0.95);head.add(skull);
+  var eyes=new THREE.Group();head.add(eyes);
+  [-0.27,0.27].forEach(function(x){
+    ball(0.115,0x10142a,x,0.1,0.62,eyes);
+    ball(0.04,0xffffff,x+0.04,0.16,0.71,eyes);
+  });
+  var smile=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.035,10,24,Math.PI),mat(0x10142a,0.4,0));
+  smile.position.set(0,-0.08,0.64);smile.rotation.z=Math.PI;head.add(smile);
+  ball(0.13,0xffb3c1,-0.48,-0.14,0.52,head,1,0.7,0.5);
+  ball(0.13,0xffb3c1,0.48,-0.14,0.52,head,1,0.7,0.5);
+  [-0.8,0.8].forEach(function(x){
+    var ear=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.16,20),mat(0xfbbf24,0.3,0.3));
+    ear.rotation.z=Math.PI/2;ear.position.set(x,0.05,0);head.add(ear);
+  });
+  var ant=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.42,10),mat(0x22d3ee,0.3,0.5));
+  ant.position.y=0.82;head.add(ant);
+  var antBall=ball(0.14,0xfbbf24,0,1.1,0,head);
+  antBall.material.emissive=new THREE.Color(0xfbbf24);antBall.material.emissiveIntensity=0.7;
+  function arm(side){
+    var g=new THREE.Group();g.position.set(side*0.62,0.52,0);rBody.add(g);
+    var a=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.62,16),mat(0x22d3ee,0.3,0.1));
+    a.position.y=-0.3;g.add(a);
+    ball(0.17,0xffffff,0,-0.66,0,g);
+    return g;
   }
-  // particle starfield (soft sprite)
+  var armL=arm(-1),armR=arm(1);
+  [-0.3,0.3].forEach(function(x){ball(0.24,0x22d3ee,x,-0.78,0.08,rBody,1.15,0.6,1.4);});
+  var shadow=new THREE.Mesh(new THREE.CircleGeometry(0.85,32),
+    new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.35}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.05;robot.add(shadow);
+
+  /* planet with ring + moon */
+  var planet=new THREE.Group();planet.position.set(-6.4,3.1,-3.5);scene.add(planet);
+  planet.add(new THREE.Mesh(new THREE.SphereGeometry(1.05,32,32),mat(0xa78bfa,0.45,0.05)));
+  ball(0.22,0x8b6fe8,-0.4,0.35,0.9,planet);ball(0.15,0x8b6fe8,0.45,-0.3,0.92,planet);
+  var pRing=new THREE.Mesh(new THREE.TorusGeometry(1.65,0.13,12,64),mat(0xfbbf24,0.4,0.2));
+  pRing.rotation.x=Math.PI/2.25;planet.add(pRing);
+  ball(0.24,0x34d399,1.9,0.7,0,planet);
+
+  /* rocket orbiting the core */
+  var rocket=new THREE.Group();scene.add(rocket);
+  rocket.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.36,1.15,24),mat(0xffffff,0.3,0.1)));
+  var nose=new THREE.Mesh(new THREE.ConeGeometry(0.3,0.62,24),mat(0xff3b5c,0.3,0.1));
+  nose.position.y=0.88;rocket.add(nose);
+  ball(0.15,0x22d3ee,0,0.28,0.27,rocket);
+  for(var fi=0;fi<3;fi++){
+    var fin=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.5,0.34),mat(0xff3b5c,0.35,0.1));
+    var fa=fi/3*Math.PI*2;
+    fin.position.set(Math.cos(fa)*0.38,-0.55,Math.sin(fa)*0.38);fin.rotation.y=-fa;rocket.add(fin);
+  }
+  var flame=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.7,18),
+    new THREE.MeshBasicMaterial({color:0xfbbf24,transparent:true,opacity:0.9}));
+  flame.position.y=-0.95;flame.rotation.x=Math.PI;rocket.add(flame);
+
+  /* floating Java coffee mug with a face */
+  var mug=new THREE.Group();scene.add(mug);
+  mug.add(new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.36,0.72,26),mat(0xffffff,0.28,0.05)));
+  var coffee=new THREE.Mesh(new THREE.CircleGeometry(0.38,26),mat(0x6b3a1e,0.55,0));
+  coffee.rotation.x=-Math.PI/2;coffee.position.y=0.35;mug.add(coffee);
+  var handle=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.07,12,28,Math.PI),mat(0xff3b5c,0.3,0.1));
+  handle.position.x=0.44;handle.rotation.z=-Math.PI/2;mug.add(handle);
+  ball(0.07,0x10142a,-0.15,0.05,0.4,mug);ball(0.07,0x10142a,0.15,0.05,0.4,mug);
+  var mugSmile=new THREE.Mesh(new THREE.TorusGeometry(0.13,0.028,8,20,Math.PI),mat(0x10142a,0.4,0));
+  mugSmile.position.set(0,-0.1,0.4);mugSmile.rotation.z=Math.PI;mug.add(mugSmile);
+  var steams=[];
+  for(var si=0;si<3;si++){
+    var st=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.03,8,20,Math.PI*1.2),
+      new THREE.MeshBasicMaterial({color:0xbfe9ff,transparent:true,opacity:0.75}));
+    st.position.set(-0.18+si*0.18,0.62,0);mug.add(st);steams.push(st);
+  }
+
+  /* cartoon 3D stars + shards */
+  function starMesh(r,color){
+    var shape=new THREE.Shape();
+    for(var i=0;i<10;i++){
+      var a=i/10*Math.PI*2-Math.PI/2,rad=i%2?r*0.48:r;
+      var x=Math.cos(a)*rad,y=Math.sin(a)*rad;
+      if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);
+    }
+    shape.closePath();
+    var geo=new THREE.ExtrudeGeometry(shape,{depth:r*0.45,bevelEnabled:true,bevelSize:r*0.08,bevelThickness:r*0.08,bevelSegments:2});
+    geo.center();
+    return new THREE.Mesh(geo,mat(color,0.35,0.15,color));
+  }
+  var floaty=[],starCols=[0xfbbf24,0xff3b5c,0x22d3ee,0x34d399,0xa78bfa];
+  for(var i=0;i<14;i++){
+    var st2=starMesh(0.2+Math.random()*0.24,starCols[i%starCols.length]);
+    st2.position.set((Math.random()-0.5)*18,(Math.random()-0.5)*10,(Math.random()-0.5)*6-1.5);
+    st2.userData={p:Math.random()*6.28,v:0.5+Math.random()*0.9,y:st2.position.y};
+    scene.add(st2);floaty.push(st2);
+  }
+  for(var j=0;j<20;j++){
+    var sh=new THREE.Mesh(new THREE.OctahedronGeometry(0.09+Math.random()*0.15),
+      new THREE.MeshStandardMaterial({color:j%3?0x3b5bdb:0xff3b5c,roughness:0.35,metalness:0.7,flatShading:true}));
+    sh.position.set((Math.random()-0.5)*19,(Math.random()-0.5)*10,(Math.random()-0.5)*7-1);
+    sh.userData={p:Math.random()*6.28,v:0.4+Math.random()*0.8,y:sh.position.y};
+    scene.add(sh);floaty.push(sh);
+  }
+
+  /* balloons */
+  var balloons=[];
+  [[-5.6,-2.6,-2,0xff3b5c],[6.8,3.4,-3,0x22d3ee],[-7.6,0.6,-4,0xfbbf24]].forEach(function(cfg){
+    var g=new THREE.Group();g.position.set(cfg[0],cfg[1],cfg[2]);scene.add(g);
+    ball(0.55,cfg[3],0,0,0,g,1,1.18,1);
+    var knot=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.18,12),mat(cfg[3],0.4,0.05));
+    knot.position.y=-0.72;knot.rotation.x=Math.PI;g.add(knot);
+    var string=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,1.1,6),
+      new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.55}));
+    string.position.y=-1.35;g.add(string);
+    g.userData={y:cfg[1],p:Math.random()*6.28};
+    balloons.push(g);
+  });
+
+  /* starfield */
   var cnv=document.createElement('canvas');cnv.width=cnv.height=64;
-  var ctx=cnv.getContext('2d');var g=ctx.createRadialGradient(32,32,0,32,32,32);
-  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.4,'rgba(160,200,255,.7)');g.addColorStop(1,'rgba(160,200,255,0)');
-  ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
-  var N=700,pos=new Float32Array(N*3);
-  for(var j=0;j<N;j++){pos[j*3]=(Math.random()-0.5)*34;pos[j*3+1]=(Math.random()-0.5)*20;pos[j*3+2]=-4-Math.random()*14;}
+  var ctx=cnv.getContext('2d');var g2=ctx.createRadialGradient(32,32,0,32,32,32);
+  g2.addColorStop(0,'rgba(255,255,255,1)');g2.addColorStop(0.4,'rgba(160,200,255,.7)');g2.addColorStop(1,'rgba(160,200,255,0)');
+  ctx.fillStyle=g2;ctx.fillRect(0,0,64,64);
+  var N=650,pos=new Float32Array(N*3);
+  for(var k=0;k<N;k++){pos[k*3]=(Math.random()-0.5)*36;pos[k*3+1]=(Math.random()-0.5)*21;pos[k*3+2]=-4-Math.random()*14;}
   var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   var stars=new THREE.Points(pg,new THREE.PointsMaterial({size:0.16,map:new THREE.CanvasTexture(cnv),transparent:true,depthWrite:false,opacity:0.9}));
   scene.add(stars);
 
-  var MODES={nebula:{wire:0x22d3ee,rim:0xff3b5c,fill:0x22d3ee,ring:0x8ab6ff},
-             ember:{wire:0xff8a3b,rim:0xff3b5c,fill:0xfbbf24,ring:0xffc38a},
-             matrix:{wire:0x34d399,rim:0x22d3ee,fill:0x34d399,ring:0x8affd1}};
+  /* colour modes */
+  var MODES={
+    nebula:{wire:0x22d3ee,rim:0xff3b5c,fill:0x22d3ee,ring:0x8ab6ff},
+    ember:{wire:0xff8a3b,rim:0xff3b5c,fill:0xfbbf24,ring:0xffc38a},
+    matrix:{wire:0x34d399,rim:0x22d3ee,fill:0x34d399,ring:0x8affd1},
+    candy:{wire:0xff7ad9,rim:0xa78bfa,fill:0xffb3e2,ring:0xffd1f2}
+  };
   document.querySelectorAll('.mode').forEach(function(btn){
-    btn.onclick=function(){
+    btn.onclick=function(ev){
       document.querySelectorAll('.mode').forEach(function(x){x.classList.remove('on')});
       btn.classList.add('on');var m=MODES[btn.dataset.mode];
       wire.material.color.setHex(m.wire);rim.color.setHex(m.rim);fill.color.setHex(m.fill);ringMat.color.setHex(m.ring);
-      burst=1;
+      burst=1;robotJump=1;confettiBurst(ev.clientX,ev.clientY,45);
     };
   });
 
-  var tx=0,ty=0,dragging=false,lx=0,ly=0,vx=0,vy=0,rx=0.15,ry=0;
+  /* drag to spin · tap scene = robot jump + confetti + new line */
+  var tx=0,ty=0,dragging=false,lx=0,ly=0,vx=0,vy=0,rx=0.15,ry=0,moved=0;
   var hero=document.querySelector('.hero');
   hero.addEventListener('pointermove',function(e){
     var r=hero.getBoundingClientRect();
     tx=((e.clientX-r.left)/r.width-0.5)*2;ty=((e.clientY-r.top)/r.height-0.5)*2;
-    if(dragging){vy=(e.clientX-lx)*0.008;vx=(e.clientY-ly)*0.008;ry+=vy;rx+=vx;lx=e.clientX;ly=e.clientY;}
+    if(dragging){vy=(e.clientX-lx)*0.008;vx=(e.clientY-ly)*0.008;ry+=vy;rx+=vx;moved+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly);lx=e.clientX;ly=e.clientY;}
   });
-  canvas.addEventListener('pointerdown',function(e){dragging=true;lx=e.clientX;ly=e.clientY;});
-  window.addEventListener('pointerup',function(){dragging=false;});
+  canvas.addEventListener('pointerdown',function(e){dragging=true;moved=0;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener('pointerup',function(e){
+    if(dragging&&moved<8&&e.target===canvas){
+      robotJump=1;burst=1;confettiBurst(e.clientX,e.clientY,55);
+      var lines=['Vanakkam! Naan dhaan Akash','Java + coffee = mass combo!','Drag panna core suthum!','CivicConnect paaru, super irukum!','Hire me da, ready iruken!'];
+      document.getElementById('bubbleText').textContent=lines[Math.floor(Math.random()*lines.length)];
+    }
+    dragging=false;
+  });
 
+  var baseGroupY=0.55,baseMugY=-1.7;
   function resize(){
     var w=canvas.clientWidth,h=canvas.clientHeight;
     renderer.setSize(w,h,false);camera.aspect=w/h;
-    group.position.x=w<760?0:2.7;group.position.y=w<760?2.5:0.3;
-    camera.position.z=w<760?15.5:11;camera.updateProjectionMatrix();
+    if(w<760){
+      group.position.set(0,2.6,0);baseGroupY=2.6;
+      robot.position.set(2.5,-1.15,0.5);robot.scale.setScalar(0.82);
+      mug.position.set(-2.9,0.6,-0.5);baseMugY=0.6;camera.position.z=16;
+    }else{
+      group.position.set(2.9,0.55,0);baseGroupY=0.55;
+      robot.position.set(5.4,-2.15,1.2);robot.scale.setScalar(1);
+      mug.position.set(-5.9,-1.7,0.4);baseMugY=-1.7;camera.position.z=11.5;
+    }
+    camera.updateProjectionMatrix();
   }
   window.addEventListener('resize',resize);resize();
 
-  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var t0=performance.now();
+  var t0=performance.now(),jumpT=9;
   (function loop(){
     requestAnimationFrame(loop);
-    var t=(performance.now()-t0)/1000,sp=reduced?0.15:1;
+    var t=(performance.now()-t0)/1000,sp=reduced?0.12:1;
     if(!dragging){ry+=0.004*sp+vy;rx+=vx;vy*=0.94;vx*=0.94;rx+=(0.15-rx)*0.01;}
     group.rotation.y=ry+tx*0.25;group.rotation.x=rx+ty*0.15;
+    group.position.y+=(baseGroupY+Math.sin(t*1.3)*0.16*sp-group.position.y)*0.08;
     core.rotation.y=t*0.5*sp;core.rotation.x=t*0.3*sp;
-    var pulse=1+Math.sin(t*2)*0.03+burst*0.35;core.scale.setScalar(pulse);
+    core.scale.setScalar(1+Math.sin(t*2.2)*0.035+burst*0.4);
     burst*=0.92;
     wire.rotation.z=t*0.12*sp;wire.rotation.x=Math.sin(t*0.4)*0.25;
     rings.forEach(function(r){r.rotation.z=t*r.userData.spin*sp;});
-    orbs.forEach(function(o){var u=o.userData,a=u.a+t*u.s*sp;
-      o.position.set(Math.cos(a)*u.r,Math.sin(a*1.4)*0.9,Math.sin(a)*u.r);});
-    shards.forEach(function(s){s.rotation.x=t*s.userData.v;s.rotation.y=t*s.userData.v*0.7;
-      s.position.y+=Math.sin(t+s.userData.p)*0.0025;});
+    orbs.forEach(function(o){
+      var u=o.userData,a=u.a+t*u.s*sp;
+      o.position.set(Math.cos(a)*u.r,Math.sin(a*1.4)*0.95,Math.sin(a)*u.r);
+      o.scale.setScalar(1+Math.sin(t*3+u.a*4)*0.18);
+    });
+    if(robotJump){jumpT=0;robotJump=0;}
+    jumpT+=0.016;
+    var jump=jumpT<0.75?Math.sin(jumpT/0.75*Math.PI)*1.15:0;
+    var hop=Math.abs(Math.sin(t*2.6*sp))*0.22;
+    rBody.position.y=hop+jump;
+    var squash=1-Math.cos(t*5.2*sp)*0.045-(jumpT<0.75?Math.sin(jumpT/0.75*Math.PI*2)*0.1:0);
+    var wide=Math.min(1.12,1+(1-squash));
+    rBody.scale.set(wide,squash,wide);
+    rBody.rotation.y=Math.sin(t*0.9*sp)*0.28+tx*0.35;
+    rBody.rotation.z=Math.sin(t*2.6*sp)*0.05;
+    armR.rotation.z=2.45+Math.sin(t*7*sp)*0.5;
+    armL.rotation.z=-0.35+Math.sin(t*2.6*sp)*0.4;
+    head.rotation.z=Math.sin(t*1.8*sp)*0.07;
+    head.rotation.x=ty*0.22;
+    eyes.position.x=tx*0.09;eyes.position.y=-ty*0.07;
+    antBall.scale.setScalar(1+Math.sin(t*5)*0.25);
+    shadow.scale.setScalar(Math.max(0.3,1-hop*0.5-jump*0.35));
+    shadow.material.opacity=Math.max(0.08,0.35-hop*0.25-jump*0.15);
+    planet.rotation.y=t*0.18*sp;
+    planet.position.y=3.1+Math.sin(t*0.7)*0.25*sp;
+    var ra=t*0.32*sp;
+    rocket.position.set(group.position.x+Math.cos(ra)*5.1,group.position.y+Math.sin(ra*1.3)*1.7,Math.sin(ra)*2.6-0.6);
+    rocket.rotation.z=-ra-Math.PI/2+Math.sin(t*2)*0.08;
+    rocket.rotation.y=Math.sin(t*1.4)*0.3;
+    flame.scale.set(1,0.8+Math.sin(t*22)*0.35,1);
+    mug.position.y=baseMugY+Math.sin(t*1.5+2)*0.28*sp;
+    mug.rotation.y=Math.sin(t*0.8)*0.45;mug.rotation.z=Math.sin(t*1.2)*0.1;
+    steams.forEach(function(s,i){
+      var ph=(t*0.45+i*0.33)%1;
+      s.position.y=0.62+ph*0.55;
+      s.material.opacity=0.75*(1-ph);
+      s.rotation.z=Math.sin(t*3+i)*0.4;
+    });
+    floaty.forEach(function(s){
+      s.rotation.x=t*s.userData.v*sp;s.rotation.y=t*s.userData.v*0.7*sp;
+      s.position.y=s.userData.y+Math.sin(t*1.1+s.userData.p)*0.35*sp;
+    });
+    balloons.forEach(function(b){
+      b.position.y=b.userData.y+Math.sin(t*0.85+b.userData.p)*0.4*sp;
+      b.rotation.z=Math.sin(t*0.7+b.userData.p)*0.14;
+    });
     stars.rotation.y=t*0.012*sp;
     camera.position.x+=(tx*0.7-camera.position.x)*0.04;
     camera.position.y+=(0.4-ty*0.5-camera.position.y)*0.04;
